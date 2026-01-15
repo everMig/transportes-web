@@ -1,0 +1,422 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Transportes y Logística Profesional">
+	<!-- Navbar -->
+	<nav class="fixed w-full z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 transition-all duration-300 shadow-sm" id="navbar" x-data="{ open: false }">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="flex justify-between h-24 md:h-28 items-center">
+				<div class="flex-shrink-0 flex items-center gap-4">
+					<!-- Logo -->
+					<img class="h-20 md:h-24 w-auto object-contain drop-shadow-sm filter hover:scale-105 transition-transform duration-300" src="/logo.png" alt="Transporte Fast Trucks" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block'" />
+					<span id="logo-text" class="hidden text-3xl font-black text-slate-900 tracking-tighter uppercase">TRANSPORTE<br/><span class="text-sm font-medium text-orange-600 tracking-widest">FAST TRUCKS</span></span>
+				</div>
+				
+				<!-- Desktop Menu -->
+				<div class="hidden md:flex space-x-10">
+					<a href="#servicios" class="text-slate-500 hover:text-slate-900 font-medium transition text-sm tracking-wide">SERVICIOS</a>
+					<a href="#cobertura" class="text-slate-500 hover:text-slate-900 font-medium transition text-sm tracking-wide">COBERTURA</a>
+					<a href="#nosotros" class="text-slate-500 hover:text-slate-900 font-medium transition text-sm tracking-wide">NOSOTROS</a>
+				</div>
+				<div class="hidden md:block">
+					<a href="#cotizar" class="bg-slate-900 hover:bg-black text-white px-8 py-3 rounded-full font-bold text-sm transition transform hover:scale-105 shadow-2xl shadow-slate-900/20">
+						COTIZAR AHORA
+					</a>
+				</div>
+
+				<!-- Mobile menu button -->
+				<div class="md:hidden flex items-center">
+					<button id="mobile-menu-btn" class="text-slate-500 hover:text-slate-900 focus:outline-none p-2">
+						<svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Mobile Menu Panel -->
+		<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+			<div class="px-4 pt-4 pb-6 space-y-2">
+				<a href="#servicios" class="block px-3 py-3 rounded-xl text-base font-bold text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition">SERVICIOS</a>
+				<a href="#cobertura" class="block px-3 py-3 rounded-xl text-base font-bold text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition">COBERTURA</a>
+				<a href="#nosotros" class="block px-3 py-3 rounded-xl text-base font-bold text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition">NOSOTROS</a>
+				<a href="#cotizar" class="block px-3 py-3 rounded-xl text-base font-bold text-white bg-orange-600 hover:bg-orange-700 transition mt-4 text-center">COTIZAR AHORA</a>
+			</div>
+		</div>
+	</nav>
+
+	<script>
+		// Mobile menu toggle
+		const btn = document.getElementById('mobile-menu-btn');
+		const menu = document.getElementById('mobile-menu');
+
+		btn?.addEventListener('click', () => {
+			menu?.classList.toggle('hidden');
+		});
+
+		// Close menu when clicking a link
+		menu?.querySelectorAll('a').forEach(link => {
+			link.addEventListener('click', () => {
+				menu?.classList.add('hidden');
+			});
+		});
+	</script>
+
+	<!-- Hero Section -->
+	<section class="relative h-screen min-h-[800px] flex items-center overflow-hidden">
+		<!-- Fondo con Parallax suave -->
+		<div class="absolute inset-0 z-0">
+			<img src="/CamionBaranda.jpg" alt="Carretera Transporte" class="w-full h-full object-cover" />
+			<div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+		</div>
+		
+		<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+			<div class="max-w-3xl reveal">
+				<span class="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-orange-50 text-orange-700 text-xs font-bold tracking-widest uppercase mb-8 border border-orange-100">
+					<span class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
+					Disponible 24/7
+				</span>
+				<h1 class="text-6xl md:text-8xl font-black text-slate-900 tracking-tighter leading-[0.9] mb-8">
+					LLEVAMOS<br/>
+					TU NEGOCIO<br/>
+					<span class="text-orange-600">MÁS LEJOS.</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-slate-600 mb-12 max-w-xl font-light leading-relaxed">
+					Transporte de carga pesada y logística inteligente. 
+					Sin excusas, sin retrasos. Solo resultados.
+				</p>
+				<div class="flex flex-col sm:flex-row gap-5">
+					<a href="#cotizar" class="bg-orange-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-orange-700 transition shadow-xl shadow-orange-600/30 flex items-center justify-center gap-2 group">
+						Cotizar Envío
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:translate-x-1 transition-transform">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+						</svg>
+					</a>
+					<a href="#contacto" class="group px-10 py-4 rounded-full font-bold text-lg text-slate-900 border border-slate-300 hover:border-slate-900 transition flex items-center justify-center bg-white/50 backdrop-blur-sm">
+						Ver Cobertura
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Grid (Diseño AltaRehab: Limpio y Espaciado) -->
+	<section id="servicios" class="py-32 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid md:grid-cols-2 gap-16 items-center mb-24 reveal">
+				<div>
+					<h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+						NO ES SOLO TRANSPORTE.<br/>
+						ES <span class="text-orange-600">TRANQUILIDAD.</span>
+					</h2>
+				</div>
+				<div>
+					<p class="text-lg text-slate-600 leading-relaxed">
+						En Fast Trucks entendemos que cada carga representa una promesa a tus clientes. 
+						Por eso invertimos en la mejor tecnología de rastreo y en conductores certificados 
+						para garantizar que esa promesa se cumpla.
+					</p>
+				</div>
+			</div>
+			
+			<div class="grid md:grid-cols-3 gap-12">
+				<!-- Feature 1 -->
+				<div class="group reveal delay-100">
+					<div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-8 bg-slate-100">
+						<img src="/CamionFurgon.jpg" alt="Furgones Carga Seca" class="object-cover w-full h-full group-hover:scale-105 transition duration-700" />
+					</div>
+					<h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition">Carga Seca y Segura</h3>
+					<p class="text-slate-600 leading-relaxed">Furgones cerrados para máxima protección. Tu mercancía viaja segura contra el clima y robos.</p>
+				</div>
+
+				<!-- Feature 2 -->
+				<div class="group reveal delay-200">
+					<div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-8 bg-slate-100">
+						<img src="/Plataformas.jpg" alt="Plataformas" class="object-cover w-full h-full group-hover:scale-105 transition duration-700" />
+					</div>
+					<h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition">Plataformas y Carga Pesada</h3>
+					<p class="text-slate-600 leading-relaxed">Soluciones para maquinaria y cargas sobredimensionadas. Contamos con equipos certificados.</p>
+				</div>
+
+				<!-- Feature 3 -->
+				<div class="group reveal delay-300">
+					<div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-8 bg-slate-100">
+						<img src="/ServicioDeGrua.jpg" alt="Servicio de Grúa" class="object-cover w-full h-full group-hover:scale-105 transition duration-700" />
+					</div>
+					<h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition">Servicio de Grúa</h3>
+					<p class="text-slate-600 leading-relaxed">Asistencia y traslado de vehículos con nuestras grúas especializadas. Disponibilidad inmediata.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Cobertura Section -->
+	<section id="cobertura" class="py-32 bg-slate-50">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center max-w-3xl mx-auto mb-16 reveal">
+				<h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">
+					LLEGAMOS DONDE <span class="text-orange-600">OTROS NO LLEGAN.</span>
+				</h2>
+				<p class="text-lg text-slate-600">
+					Red logística nacional con puntos de control estratégicos.
+				</p>
+			</div>
+
+			<div class="grid md:grid-cols-3 gap-8 reveal">
+				<!-- La Paz (Central) -->
+				<div class="bg-slate-900 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition duration-300 border border-slate-800 group relative overflow-hidden">
+					<div class="absolute top-0 right-0 w-32 h-32 bg-orange-600/10 rounded-bl-full -mr-10 -mt-10 transition group-hover:bg-orange-600/20"></div>
+					<div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mb-6 text-orange-500 group-hover:scale-110 transition">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+						</svg>
+					</div>
+					<h3 class="text-2xl font-black text-white mb-2">LA PAZ / EL ALTO</h3>
+					<p class="text-slate-400 mb-4">Nuestra Casa Matriz y Centro de Operaciones.</p>
+					<ul class="space-y-2 text-sm text-slate-300">
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Oficina Central
+						</li>
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Salidas a todo el país
+						</li>
+					</ul>
+				</div>
+
+				<!-- Cochabamba -->
+				<div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition duration-300 border border-slate-100 group">
+					<div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-6 text-orange-600 group-hover:scale-110 transition">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+						</svg>
+					</div>
+					<h3 class="text-2xl font-black text-slate-900 mb-2">COCHABAMBA</h3>
+					<p class="text-slate-500 mb-4">Punto estratégico de conexión nacional.</p>
+					<ul class="space-y-2 text-sm text-slate-600">
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Enlace Oriente-Occidente
+						</li>
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Bodegas de tránsito
+						</li>
+					</ul>
+				</div>
+
+				<!-- Santa Cruz -->
+				<div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition duration-300 border border-slate-100 group">
+					<div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-6 text-orange-600 group-hover:scale-110 transition">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+						</svg>
+					</div>
+					<h3 class="text-2xl font-black text-slate-900 mb-2">SANTA CRUZ</h3>
+					<p class="text-slate-500 mb-4">Operaciones de comercio exterior y agro.</p>
+					<ul class="space-y-2 text-sm text-slate-600">
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Rutas Internacionales
+						</li>
+						<li class="flex items-center gap-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Carga refrigerada
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- Botón Estado de Carreteras (ABC) -->
+			<div class="mt-16 flex justify-center reveal">
+				<a href="https://transitabilidad.abc.gob.bo/" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center gap-4 bg-white px-8 py-4 rounded-full shadow-lg border border-slate-100 hover:border-orange-200 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+					<span class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.159.69.159 1.006 0Z" />
+						</svg>
+					</span>
+					<div class="flex flex-col text-left">
+						<span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-orange-500 transition-colors">Herramienta de Viaje</span>
+						<span class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors">Ver Estado de Carreteras (ABC)</span>
+					</div>
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-1 transition-all ml-2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Nosotros Section (Identidad Boliviana) -->
+	<section id="nosotros" class="py-32 bg-white scroll-mt-24">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid md:grid-cols-2 gap-20 items-center">
+				<div class="order-2 md:order-1 reveal">
+					<div class="relative">
+						<div class="absolute -inset-4 bg-orange-100 rounded-3xl transform rotate-3"></div>
+						<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" alt="Equipo Boliviano" class="relative rounded-2xl shadow-2xl w-full object-cover aspect-square" />
+						<div class="absolute -bottom-10 -right-10 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden md:block">
+							<p class="text-4xl font-black text-orange-600">100%</p>
+							<p class="text-sm font-bold text-slate-900 uppercase tracking-wider">Empresa<br/>Boliviana</p>
+						</div>
+					</div>
+				</div>
+				<div class="order-1 md:order-2 reveal">
+					<span class="text-orange-600 font-bold tracking-widest uppercase text-sm mb-4 block">Sobre Nosotros</span>
+					<h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-8 leading-tight">
+						ORGULLOSAMENTE<br/>
+						<span class="text-orange-600">BOLIVIANOS.</span>
+					</h2>
+					<p class="text-xl text-slate-600 mb-6 leading-relaxed">
+						Nacimos en el corazón de Bolivia con una misión clara: conectar nuestro país con eficiencia y honestidad.
+					</p>
+					<p class="text-lg text-slate-600 mb-8 leading-relaxed">
+						Conocemos nuestras carreteras, nuestros climas y nuestra gente. No somos una multinacional sin rostro; somos un equipo local comprometido con el crecimiento de los negocios bolivianos.
+					</p>
+					
+					<!-- Pilares de Confianza -->
+					<div class="space-y-4 mb-8">
+						<div class="flex items-start gap-4">
+							<div class="bg-orange-100 p-2 rounded-lg text-orange-600 mt-1">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+								</svg>
+							</div>
+							<div>
+								<h4 class="font-bold text-slate-900">Puntualidad Garantizada</h4>
+								<p class="text-sm text-slate-500">El tiempo es dinero. Respetamos tus plazos.</p>
+							</div>
+						</div>
+						<div class="flex items-start gap-4">
+							<div class="bg-orange-100 p-2 rounded-lg text-orange-600 mt-1">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+								</svg>
+							</div>
+							<div>
+								<h4 class="font-bold text-slate-900">Honestidad Total</h4>
+								<p class="text-sm text-slate-500">Tarifas claras. Sin sorpresas ni letras chicas.</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-2 gap-8 border-t border-slate-100 pt-8">
+						<div>
+							<p class="text-3xl font-black text-slate-900 mb-1">+10</p>
+							<p class="text-sm text-slate-500 font-medium uppercase">Años de Experiencia</p>
+						</div>
+						<div>
+							<p class="text-3xl font-black text-slate-900 mb-1">24/7</p>
+							<p class="text-sm text-slate-500 font-medium uppercase">Soporte Local</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- WhatsApp Button -->
+	<a href="https://wa.me/59162293958?text=Hola,%20quiero%20cotizar%20un%20env%C3%ADo" target="_blank" class="fixed bottom-8 right-8 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition duration-300 flex items-center justify-center group">
+		<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+			<path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+		</svg>
+	</a>
+
+	<!-- CTA Section / Formulario Cotización -->
+	<section id="cotizar" class="py-32 bg-slate-900 text-white overflow-hidden relative">
+		<div class="absolute inset-0 opacity-20">
+			<img src="https://images.unsplash.com/photo-1494412574643-35d324698420?q=80&w=2064&auto=format&fit=crop" class="w-full h-full object-cover" />
+		</div>
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+			<h2 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter">¿LISTO PARA MOVERTE?</h2>
+			<p class="text-xl text-slate-400 mb-12 max-w-2xl mx-auto">Solicita una cotización en menos de 2 minutos.</p>
+			
+			<div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl max-w-4xl mx-auto text-left shadow-2xl">
+				<form id="quote-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<div>
+						<label class="block text-sm font-bold text-slate-300 mb-2">Origen</label>
+						<input id="origen" required type="text" placeholder="Ciudad o Dirección de Recogida" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition" />
+					</div>
+					<div>
+						<label class="block text-sm font-bold text-slate-300 mb-2">Destino</label>
+						<input id="destino" required type="text" placeholder="Ciudad o Dirección de Entrega" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition" />
+					</div>
+					<div>
+						<label class="block text-sm font-bold text-slate-300 mb-2">Tipo de Carga</label>
+						<select id="tipo-carga" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 focus:outline-none focus:border-orange-500 transition">
+							<option>Carga General</option>
+							<option>Maquinaria Pesada</option>
+							<option>Refrigerada</option>
+							<option>Contenedores</option>
+							<option>Mudanza</option>
+							<option>Otro</option>
+						</select>
+					</div>
+					<div>
+						<label class="block text-sm font-bold text-slate-300 mb-2">Teléfono de Contacto</label>
+						<input id="telefono-cliente" required type="tel" placeholder="+591 62293958" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition" />
+					</div>
+					<div class="md:col-span-2">
+						<button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-4 rounded-xl text-lg transition transform hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2">
+							SOLICITAR COTIZACIÓN GRATIS
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+								<path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+							</svg>
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<script>
+		// Formulario a WhatsApp
+		document.getElementById('quote-form')?.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const origen = (document.getElementById('origen') as HTMLInputElement).value;
+			const destino = (document.getElementById('destino') as HTMLInputElement).value;
+			const tipo = (document.getElementById('tipo-carga') as HTMLSelectElement).value;
+			const telefono = (document.getElementById('telefono-cliente') as HTMLInputElement).value;
+			
+			const text = `Hola Fast Trucks, solicito una cotización:%0A%0A📍 *Origen:* ${origen}%0A🏁 *Destino:* ${destino}%0A📦 *Carga:* ${tipo}%0A📱 *Mi Teléfono:* ${telefono}%0A%0A¿Me podrían contactar?`;
+			
+			window.open(`https://wa.me/59162293958?text=${text}`, '_blank');
+		});
+	</script>
+
+	<!-- Footer Simple -->
+	<footer class="bg-slate-950 border-t border-slate-900 pt-20 pb-10">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="grid md:grid-cols-4 gap-12 mb-16">
+				<div class="col-span-2">
+					<span class="text-2xl font-black text-white tracking-tighter">FAST TRUCKS</span>
+					<p class="mt-6 text-slate-400 max-w-sm">
+						Comprometidos con la excelencia en el transporte de carga. 
+						Conectamos puntos, unimos negocios.
+					</p>
+				</div>
+				<div>
+					<h4 class="font-bold text-white mb-6">Enlaces</h4>
+					<ul class="space-y-4 text-slate-400">
+						<li><a href="#" class="hover:text-orange-500 transition">Servicios</a></li>
+						<li><a href="#" class="hover:text-orange-500 transition">Cobertura</a></li>
+						<li><a href="#" class="hover:text-orange-500 transition">Rastreo</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4 class="font-bold text-white mb-6">Legal</h4>
+					<ul class="space-y-4 text-slate-400">
+						<li><a href="#" class="hover:text-orange-500 transition">Términos</a></li>
+						<li><a href="#" class="hover:text-orange-500 transition">Privacidad</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="border-t border-slate-900 pt-10 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+				<p>&copy; 2025 Transporte Fast Trucks. Todos los derechos reservados.</p>
+				<div class="flex space-x-6 mt-4 md:mt-0">
+					<!-- Social Icons -->
+				</div>
+			</div>
+		</div>
+	</footer>
+</Layout>
